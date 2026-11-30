@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Aplikasi praktikum kriptografi klasik: Caesar, Vigenere, dan Rail Fence Cipher.">
+  <title>CipherLab — Praktikum Kriptografi Klasik</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="CipherLab beranda">
+        <span class="brand-mark" aria-hidden="true">C<span>↔</span></span>
+        <span class="brand-copy"><strong>CipherLab</strong><small>CLASSICAL CRYPTOGRAPHY LAB</small></span>
+      </a>
+      <button id="installBtn" class="button button-install hidden" type="button" aria-label="Pasang aplikasi">
+        <span aria-hidden="true">＋</span> Pasang aplikasi
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> RUANG PRAKTIKUM DIGITAL</div>
+          <h1>Belajar sandi.<br><span>Pahami logikanya.</span></h1>
+          <p>Enkripsi dan dekripsi pesan dengan tiga metode kriptografi klasik. Coba sendiri, ubah kunci, lalu amati hasilnya.</p>
+          <div class="hero-tags"><span>Offline setelah dibuka</span><span>Tanpa akun</span><span>Windows + Android</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="cipher-card"><span class="cipher-label">CIPHERTEXT</span><strong>VIBZBZ</strong><div class="cipher-line"></div><span class="cipher-sub">A → V &nbsp; B → I &nbsp; C → B</span></div>
+          <div class="floating-lock">⌑</div><div class="floating-key">KEY_03</div>
+        </div>
+      </section>
+
+      <div class="workspace-heading">
+        <div><div class="section-kicker">01 / WORKSPACE</div><h2>Mulai praktikum</h2></div>
+        <span class="local-badge"><span></span> Pemrosesan di perangkat</span>
+      </div>
+
+      <section class="workspace" aria-label="Alat enkripsi dan dekripsi">
+        <div class="panel panel-controls">
+          <div class="panel-heading"><div><span class="step-number">1</span><h3>Pilih metode</h3></div><span class="panel-note">METODE</span></div>
+          <div class="method-grid" role="group" aria-label="Metode cipher">
+            <button class="method-card active" data-method="vigenere" type="button" aria-pressed="true">
+              <span class="method-icon">V</span><span class="method-name">Vigenère</span><span class="method-type">Substitusi</span>
+            </button>
+            <button class="method-card" data-method="caesar" type="button" aria-pressed="false">
+              <span class="method-icon">C</span><span class="method-name">Caesar</span><span class="method-type">Substitusi</span>
+            </button>
+            <button class="method-card" data-method="railfence" type="button" aria-pressed="false">
+              <span class="method-icon">R</span><span class="method-name">Rail Fence</span><span class="method-type">Transposisi</span>
+            </button>
+          </div>
+
+          <div class="panel-heading operation-heading"><div><span class="step-number">2</span><h3>Pilih operasi</h3></div></div>
+          <div class="segmented" role="group" aria-label="Operasi">
+            <button id="encryptTab" class="segment active" type="button" aria-pressed="true"><span>↗</span> Enkripsi</button>
+            <button id="decryptTab" class="segment" type="button" aria-pressed="false"><span>↙</span> Dekripsi</button>
+          </div>
+
+          <div class="panel-heading key-heading"><div><span class="step-number">3</span><h3>Atur kunci</h3></div></div>
+          <div id="keyField" class="field">
+            <label id="keyLabel" for="keyInput">Kata kunci</label>
+            <input id="keyInput" type="text" value="MIKROTIK" autocomplete="off" spellcheck="false" placeholder="Contoh: MIKROTIK">
+            <div id="keyHelp" class="field-help">Gunakan huruf A–Z. Kunci akan diulang mengikuti panjang pesan.</div>
+          </div>
+          <div class="method-info" id="methodInfo" aria-live="polite">
+            <div class="info-icon">i</div><p><strong>Vigenère Cipher</strong> menggeser setiap huruf berdasarkan huruf pada kata kunci. Rumus enkripsi: <code>C = (P + K) mod 26</code>.</p>
+          </div>
+        </div>
+
+        <div class="panel panel-message">
+          <div class="panel-heading"><div><span class="step-number">4</span><h3>Masukkan pesan</h3></div><span id="inputLabel" class="panel-note">PLAINTEXT</span></div>
+          <label class="sr-only" for="messageInput">Teks pesan</label>
+          <textarea id="messageInput" rows="6" placeholder="Ketik pesan yang ingin dienkripsi..." spellcheck="false">JARINGAN KOMPUTER</textarea>
+          <div class="input-meta"><span id="charCount">16 huruf A–Z</span><button id="loadExampleBtn" class="text-button" type="button">Muat contoh</button></div>
+          <div class="normalization-note"><span aria-hidden="true">ⓘ</span> Hanya huruf A–Z yang diproses. Spasi, angka, dan tanda baca akan dihapus; huruf diubah menjadi kapital.</div>
+          <div class="action-row">
+            <button id="processBtn" class="button button-primary" type="button"><span id="processIcon">↗</span><span id="processText">Enkripsi pesan</span></button>
+            <button id="clearBtn" class="button button-quiet" type="button">Bersihkan</button>
+          </div>
+          <div id="errorBox" class="error-box hidden" role="alert"></div>
+
+          <div class="result-area" id="resultArea" aria-live="polite">
+            <div class="result-head"><div><span class="result-kicker">HASIL PROSES</span><h3 id="resultTitle">Ciphertext</h3></div><span class="result-status" id="resultStatus"><span></span> MENUNGGU</span></div>
+            <div class="result-output placeholder" id="resultOutput">Hasil enkripsi atau dekripsi akan muncul di sini.</div>
+            <div class="result-actions">
+              <button id="copyBtn" class="button button-copy" type="button">▢ Salin hasil</button>
+              <button id="useResultBtn" class="button button-quiet" type="button">Gunakan untuk proses berikutnya ↗</button>
+            </div>
+            <div id="resultMeta" class="result-meta">Contoh hasil · Vigenère / MIKROTIK</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="learn-section">
+        <div class="learn-heading"><div><div class="section-kicker">02 / QUICK REFERENCE</div><h2>Kenali metodenya</h2></div><p>Ringkasan konsep yang digunakan dalam praktikum.</p></div>
+        <div class="learn-grid">
+          <article class="learn-card"><div class="learn-top"><span class="learn-symbol">V</span><span class="learn-category">SUBSTITUSI POLIALFABETIK</span></div><h3>Vigenère Cipher</h3><p>Menggunakan kata kunci untuk menentukan pergeseran setiap huruf.</p><code>C = (P + K) mod 26</code></article>
+          <article class="learn-card"><div class="learn-top"><span class="learn-symbol">C</span><span class="learn-category">SUBSTITUSI MONOALFABETIK</span></div><h3>Caesar Cipher</h3><p>Menggeser semua huruf dengan jumlah posisi yang sama.</p><code>C = (P + s) mod 26</code></article>
+          <article class="learn-card"><div class="learn-top"><span class="learn-symbol">R</span><span class="learn-category">TRANSPOSISI</span></div><h3>Rail Fence Cipher</h3><p>Mengubah urutan karakter melalui pola zig-zag pada sejumlah rail.</p><code>Key = jumlah rail</code></article>
+        </div>
+      </section>
+
+      <section class="disclaimer"><span class="disclaimer-icon">!</span><p><strong>Catatan keamanan:</strong> Caesar, Vigenère, dan Rail Fence adalah metode kriptografi klasik untuk pembelajaran. Metode ini tidak aman untuk melindungi informasi sensitif di dunia nyata. Seluruh proses pada aplikasi ini berjalan secara lokal di perangkat; pesan tidak dikirim ke server.</p></section>
+    </main>
+    <footer><span> CIPHERLAB <span class="footer-sep">/</span> PRAKTIKUM KRIPTOGRAFI KLASIK</span><span>Belajar · Uji · Pahami</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
